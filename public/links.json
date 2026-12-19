@@ -1,0 +1,10 @@
+{
+  "peer_networks": [
+    {
+      "name": "Demo Retailer Peer",
+      "manifest": "/peer-demo/agent-manifest.json",
+      "origin": "http://localhost:5173",
+      "consent_required": true
+    }
+  ]
+}

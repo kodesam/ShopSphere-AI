@@ -1,0 +1,10 @@
+{
+  "name": "demo-retailer-peer",
+  "version": "0.1.0",
+  "description": "An independently hosted, consent-gated demo catalog peer.",
+  "entrypoint": "/peer-demo/catalog.json",
+  "trust": {
+    "requires_consent": true,
+    "credentials": false
+  }
+}

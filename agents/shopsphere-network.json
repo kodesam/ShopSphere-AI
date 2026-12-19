@@ -1,0 +1,27 @@
+{
+  "name": "shopsphere-shopping-network",
+  "version": "0.1.0",
+  "entrypoint": "orchestrator",
+  "agents": [
+    {
+      "id": "orchestrator",
+      "description": "Parses shopping intent and delegates to specialist agents.",
+      "tools": ["discovery", "matching", "ranking"]
+    },
+    {
+      "id": "discovery",
+      "description": "Discovers authorized catalog connectors and validates peer consent.",
+      "tools": ["catalog-search"]
+    },
+    {
+      "id": "matching",
+      "description": "Normalizes models and rejects incompatible variants.",
+      "tools": ["catalog-normalize"]
+    },
+    {
+      "id": "ranking",
+      "description": "Ranks offers by landed cost and availability.",
+      "tools": ["rank-offers"]
+    }
+  ]
+}

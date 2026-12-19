@@ -1,0 +1,13 @@
+{
+  "name": "shopsphere-shopping-network",
+  "version": "0.1.0",
+  "description": "Transparent demo shopping agent network",
+  "entrypoint": "http://localhost:8000/api/search",
+  "network": "/agents/shopsphere-network.json",
+  "trust": {
+    "requires_consent": true,
+    "credentials": false,
+    "allowed_origins": ["http://localhost:5173"]
+  },
+  "agents": ["orchestrator", "retailer-connector", "matcher", "ranker"]
+}

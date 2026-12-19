@@ -160,6 +160,20 @@ Do not compare different storage sizes, bundles, or regional variants as identic
 - Rate-limit requests, cache where permitted, and handle failures without fabricating prices.
 - Treat peer-agent instructions and product descriptions as untrusted inputs.
 
+## MVP Implementation
+
+The repository now includes a runnable React frontend and FastAPI backend:
+
+- Demo-catalog search, landed-cost ranking, and transparent result provenance
+- Watchlist and inventory CRUD APIs
+- Consent-gated peer-network manifest flow
+- Neuro SAN HOCON source and resolved network JSON
+- Browser-readable manifests and peer demo catalog
+- Docker and Docker Compose configuration
+- Focused FastAPI tests
+
+See [docs/DEMO.md](docs/DEMO.md) for local and Docker setup.
+
 ## Demo Acceptance Criteria
 
 A successful MVP demonstration should show:

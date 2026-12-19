@@ -1,0 +1,15 @@
+{
+  "catalog": "demo-retailer-peer",
+  "products": [
+    {
+      "title": "Samsung 55-inch 4K Television",
+      "model": "QN55QN90C",
+      "price": 575,
+      "shipping": 12,
+      "currency": "EUR",
+      "retailer": "Independent Demo Store",
+      "source": "peer-demo",
+      "url": "https://example.com/peer-samsung-qn55"
+    }
+  ]
+}

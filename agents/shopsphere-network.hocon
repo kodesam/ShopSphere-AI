@@ -1,0 +1,24 @@
+{
+  include "math"
+  name = "shopsphere-shopping-network"
+  description = "Coordinates controlled shopping connectors and ranking."
+  agents {
+    orchestrator {
+      description = "Parses shopping intent and delegates to specialist agents."
+      tools = ["discovery", "matching", "ranking"]
+    }
+    discovery {
+      description = "Discovers authorized catalog connectors and validates peer consent."
+      tools = ["catalog-search"]
+    }
+    matching {
+      description = "Normalizes models and rejects incompatible variants."
+      tools = ["catalog-normalize"]
+    }
+    ranking {
+      description = "Ranks offers by landed cost and availability."
+      tools = ["rank-offers"]
+    }
+  }
+  entrypoint = "orchestrator"
+}
