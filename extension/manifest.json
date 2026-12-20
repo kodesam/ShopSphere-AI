@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "ShopSphere Price Companion",
+  "version": "0.1.0",
+  "description": "Compare the product you're viewing on Amazon or Flipkart with ShopSphere AI. Nothing is sent until you click.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "http://localhost:8000/*",
+    "http://127.0.0.1:8000/*",
+    "https://*.app.github.dev/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.amazon.in/*",
+        "https://www.amazon.com/*",
+        "https://www.flipkart.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html"
+}

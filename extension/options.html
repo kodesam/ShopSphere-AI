@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ShopSphere Price Companion</title>
+    <style>
+      body { font: 15px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, Arial, sans-serif; max-width: 520px; margin: 48px auto; padding: 0 20px; color: #1d1d1f; }
+      h1 { font-size: 28px; letter-spacing: -0.03em; margin: 0 0 6px; }
+      p { color: #6e6e73; }
+      label { display: block; margin: 28px 0 8px; font-weight: 600; }
+      input { width: 100%; padding: 12px 16px; border: 1px solid #d2d2d7; border-radius: 12px; font-size: 16px; }
+      button { margin-top: 16px; padding: 11px 24px; border: 0; border-radius: 980px; background: #0071e3; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+      #status { margin-left: 12px; color: #248a3d; }
+    </style>
+  </head>
+  <body>
+    <h1>ShopSphere Price Companion</h1>
+    <p>The extension only sends the product you're viewing to ShopSphere when you click a button on the page.</p>
+    <label for="api">ShopSphere API address</label>
+    <input id="api" type="url" placeholder="http://localhost:8000" />
+    <button id="save">Save</button><span id="status"></span>
+    <p>Default is <code>http://localhost:8000</code>. Use another address only if your backend runs elsewhere.</p>
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -162,15 +162,23 @@ Do not compare different storage sizes, bundles, or regional variants as identic
 
 ## MVP Implementation
 
-The repository now includes a runnable React frontend and FastAPI backend:
+The repository now includes a runnable React frontend, a FastAPI backend and a browser extension prototype:
 
-- Demo-catalog search, landed-cost ranking, and transparent result provenance
-- Watchlist and inventory CRUD APIs
+- **Search pipeline:** retrieval from the demo catalog, Flipkart's public search page, a scraping-friendly test store and user-supplied websites, then matching and ranking, with transparent provenance
+- **Product Matching Agent:** normalizes brand, model ID, size, variant, currency (approximate fixed rates; override with `FX_RATES_JSON`) and shipping certainty, and groups equivalent offers
+- **Ranking Agent:** filters ineligible offers (stock, budget, relevance), scores the rest (0–100) and explains the top results
+- **Inventory Agent:** only checks prices for recurring items the user has approved; never buys
+- **Price Monitor:** durable server-side checks backed by SQLite (`backend/data/`, git-ignored), resumed after restarts; tune with `WATCH_CHECK_INTERVAL_MINUTES`, `INVENTORY_CHECK_INTERVAL_MINUTES`, `PRICE_MONITOR_ENABLED=0`
+- **Notification Agent:** in-app alerts plus an optional webhook (`NOTIFY_WEBHOOK_URL`), deduplicated per item and offer
+- **Your own websites:** enter a store's address and the backend discovers its search; fetching is SSRF-guarded (public IPs only, validated redirects, `robots.txt` respected)
+- **Browser extension** ([extension/](extension/README.md)): compare the Amazon/Flipkart product you're viewing and save its price; nothing is sent until you click
 - Consent-gated peer-network manifest flow
 - Neuro SAN HOCON source and resolved network JSON
 - Browser-readable manifests and peer demo catalog
 - Docker and Docker Compose configuration
-- Focused FastAPI tests
+- FastAPI tests (`cd backend && python -m pytest -q`)
+
+**Responsible-access notes:** Amazon blocks automated requests and is not searched live (the UI links to Amazon's own search instead); Flipkart is read from its public page and its terms restrict automated access, so treat that connector as a demo. Use official affiliate APIs for production data.
 
 See [docs/DEMO.md](docs/DEMO.md) for local and Docker setup.
 
