@@ -348,6 +348,7 @@ function App() {
       }),
     })
     if (response.ok) await refreshLists()
+    else setError('This product could not be added to your watchlist.')
   }
 
   async function removeWatchlist(id: string) {

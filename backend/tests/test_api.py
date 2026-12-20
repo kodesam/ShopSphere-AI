@@ -133,3 +133,12 @@ def test_watchlist_keeps_matched_identity_and_currency():
     client.post("/api/watchlist", json={"id": "w1", "title": "Samsung Galaxy F07", "target_price": 10000, "currency": "inr", "brand": "Samsung", "model": "F07"})
     item = client.get("/api/watchlist").json()["items"][0]
     assert item["currency"] == "INR" and item["match_model"] == "F07" and item["history"] == []
+
+
+def test_watchlist_accepts_very_long_marketplace_titles():
+    store.clear_all()
+    long_title = "SAMSUNG MB-MB256T/WW T7 256 GB MicroSDXC Class 10 170 MB/s " + "Memory Card Compatible with Camera, Computer " * 8
+    response = client.post("/api/watchlist", json={"id": "w-long", "title": long_title, "target_price": 5000, "currency": "INR", "query": long_title, "brand": "SAMSUNG", "model": "M" * 200})
+    assert response.status_code == 201
+    item = client.get("/api/watchlist").json()["items"][0]
+    assert len(item["query"]) == 200 and len(item["match_model"]) == 80 and item["title"] == long_title

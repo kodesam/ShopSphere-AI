@@ -90,9 +90,16 @@ class WatchlistItem(BaseModel):
     target_price: float = Field(gt=0)
     retailer: str | None = None
     currency: str = Field(default="EUR", pattern=r"^[A-Za-z]{3}$")
-    query: str | None = Field(default=None, max_length=200)
-    brand: str | None = Field(default=None, max_length=80)
-    model: str | None = Field(default=None, max_length=80)
+    query: str | None = None
+    brand: str | None = None
+    model: str | None = None
+
+    @field_validator("query", "brand", "model")
+    @classmethod
+    def trim_long_text(cls, value: str | None, info) -> str | None:
+        # Marketplace titles can be very long; keep what the monitor needs instead of rejecting the item.
+        limit = 200 if info.field_name == "query" else 80
+        return value.strip()[:limit] if value else None
 
     @field_validator("currency")
     @classmethod
