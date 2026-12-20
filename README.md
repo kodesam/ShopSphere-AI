@@ -182,6 +182,8 @@ The repository now includes a runnable React frontend, a FastAPI backend and a b
 
 See [docs/DEMO.md](docs/DEMO.md) for local and Docker setup.
 
+**Demo video:** [docs/demo/shopsphere-demo.mp4](docs/demo/shopsphere-demo.mp4) (about 2 minutes) walks through search, matching and ranking, your own websites, the watchlist, inventory approvals and alerts.
+
 ## Demo Acceptance Criteria
 
 A successful MVP demonstration should show:
